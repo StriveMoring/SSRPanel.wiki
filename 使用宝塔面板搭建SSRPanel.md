@@ -168,7 +168,7 @@ PS：前端到此搭建完成，如果没有意外，您将看到登录界面（
 
 PS：至此就大功告成了，SSRPanel使用wiki，请看另外一个fork  
 
-四、Tips：邮箱的设置
+# 四、Tips：邮箱的设置
 1.在SSH里进入SSRPanel根目录  
 
 `cd /www/wwwroot/你的域名/SSRPanel`  
