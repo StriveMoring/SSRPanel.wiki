@@ -93,8 +93,77 @@ php71w-xml \`
 
 21.在宝塔面板文件-SSRPanel-sql目录下载生成的数据库，并上传导入进在20步创建的数据库
 
-22.生成站点key  
+22.找到站点根目录下的config目录，编辑目录内的database.php文件，修改对应的MySQL信息为你自己的
+
+23.生成站点key  
 
 `php artisan key:generate`  
 
-PS：前端到此搭建完成，如果没有意外，您将看到登录界面
+PS：前端到此搭建完成，如果没有意外，您将看到登录界面（默认用户名：admin,密码：123456）
+
+# 三、SSRPanel后端的搭建
+1.进入到root目录下  
+
+`cd /root`  
+
+2.安装libsodium，让后端支持更多的加密方式  
+
+`yum -y groupinstall "Development Tools"`  
+`wget https://github.com/jedisct1/libsodium/releases/download/1.0.10/libsodium-1.0.10.tar.gz`  
+`tar xf libsodium-1.0.10.tar.gz && cd libsodium-1.0.10`  
+`./configure && make -j2 && make install`  
+`echo /usr/local/lib > /etc/ld.so.conf.d/usr_local_lib.conf`  
+`ldconfig`  
+
+3.再次回到root目录下  
+
+`cd /root`  
+
+4.下载后端程序  
+
+`git clone -b manyuser https://github.com/StriveMoring/shadowsocksr.git`  
+
+5.进入到shadowsocksr目录  
+
+`cd shadowsocksr`  
+
+6.安装依赖  
+
+`./setup_cymysql.sh`  
+
+7.初始化配置文件  
+
+`./initcfg.sh`  
+
+8.修改userapiconfig.py的接口为glzjinmod  
+
+`vi userapiconfig.py`  
+
+9.修改user-config.json，将connect_verbose_info的值改为1。（另外根据自己的需要修改相关的加密方式、混淆、协议等等，可选）  
+
+`vi user-config.json`  
+
+10.修改usermysql.json，将数据库信息改为你自己的，另外记得修改node_id的值为1  
+
+`vi usermysql.json`
+
+11.测试运行一下后端，看看是否正常（不报错，就正常）  
+
+`python server.py`  
+
+12.按键盘组合键Ctrl+C退出，然后将后端放到后台运行  
+
+`./run.sh`  
+
+13.关闭CentOS的防火墙  
+
+`service iptables stop`（centos6）  
+`systemctl stop firewalld.service`(centos7)  
+
+14.禁止开机启动  
+
+`systemctl disable firewalld.service`(centos7)  
+
+15.回到ssrpanel的后台中去，点击节点管理，新增一个节点，在新页面填写我们刚才后端节点的配置信息
+
+PS：至此就大功告成了，SSRPanel使用wiki，请看另外一个fork
