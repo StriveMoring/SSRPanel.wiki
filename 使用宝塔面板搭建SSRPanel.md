@@ -166,7 +166,7 @@ PS：前端到此搭建完成，如果没有意外，您将看到登录界面（
 
 15.回到ssrpanel的后台中去，点击节点管理，新增一个节点，在新页面填写我们刚才后端节点的配置信息
 
-PS：至此就大功告成了，SSRPanel使用wiki，请看另外一个fork  
+PS：至此就大功告成了，关于SSRPanel如何使用的wiki，[请点击这里](https://github.com/StriveMoring/SSRPanel-wiki)
 
 # 四、Tips：邮箱的设置
 1.在SSH里进入SSRPanel根目录  
