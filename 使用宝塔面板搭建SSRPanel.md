@@ -166,4 +166,19 @@ PS：前端到此搭建完成，如果没有意外，您将看到登录界面（
 
 15.回到ssrpanel的后台中去，点击节点管理，新增一个节点，在新页面填写我们刚才后端节点的配置信息
 
-PS：至此就大功告成了，SSRPanel使用wiki，请看另外一个fork
+PS：至此就大功告成了，SSRPanel使用wiki，请看另外一个fork  
+
+四、Tips：邮箱的设置
+1.在SSH里进入SSRPanel根目录  
+
+`cd /www/wwwroot/你的域名/SSRPanel`  
+
+2.编辑.env文件里面的MAIL开头的相关必要设置  
+
+`vi .env`  
+
+3.从V4.7.2开始邮件全部走队列处理，所以必须在面板根目录下执行一次以下命令，而且每次重启系统后都需要执行，否则发不出邮件  
+
+`sh queue.sh`  
+
+PS：发邮件失败处理：出现 Connection could not be established with host smtp.exmail.qq.com [Connection timed out #110] 这样的错误，因为smtp发邮件必须用到 25,26,465,587，993，994，995 这七个端口，故需要允许这七个端口通信
