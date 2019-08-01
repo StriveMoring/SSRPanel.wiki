@@ -181,4 +181,6 @@ PS：至此就大功告成了，SSRPanel使用wiki，请看另外一个fork
 
 `sh queue.sh`  
 
-PS：发邮件失败处理：出现 Connection could not be established with host smtp.exmail.qq.com [Connection timed out #110] 这样的错误，因为smtp发邮件必须用到 25,26,465,587，993，994，995 这七个端口，故需要允许这七个端口通信
+PS：发邮件失败处理：出现 Connection could not be established with host smtp.exmail.qq.com [Connection timed out #110] 这样的错误  
+
+`因为smtp发邮件必须用到 25,26,465,587,993,994,995 这七个端口，故需要允许这七个端口通信`
