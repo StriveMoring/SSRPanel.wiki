@@ -40,7 +40,7 @@ PS：如果搭建了宝塔面板忘记了后台地址、用户名和密码输入
 
 10.安装相关依赖  
 
-`php composer.phar update`
+`php composer.phar update`  
 `php composer.phar install`  
 
 11.安装第三方YUM源  
