@@ -189,13 +189,19 @@ PS：发邮件失败处理：出现 Connection could not be established with hos
 
 # 五、Tips：bbr加速的安装（不支持OPENVZ）
 `yum -y install wget`
+
 `wget --no-check-certificate https://github.com/teddysun/across/raw/master/bbr.sh`
+
 `chmod +x bbr.sh`
+
 `./bbr.sh`
 
 `【注意：】输入命令lsmod | grep bbr 如果出现tcp_bbr字样表示bbr已安装并启动成功`
+
 `【注意2：】如果创建的是centos7的服务器，安装bbr加速后需要使用命令关闭防火墙，否则无法使用代理。CentOS 7.0默认使用的是firewall作为防火墙。`
 
 查看防火墙状态命令：`firewall-cmd --state`
+
 停止firewall命令：`systemctl stop firewalld.service`
+
 禁止firewall开机启动命令：`systemctl disable firewalld.service`
