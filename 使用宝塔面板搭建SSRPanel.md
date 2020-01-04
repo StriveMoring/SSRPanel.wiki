@@ -211,7 +211,9 @@ PS：发邮件失败处理：出现 Connection could not be established with hos
 不用宝塔自带的计划任务，因为宝塔自带的计划任务无法以www:www身份去执行任务，会导致面板无法正常写入日志
 在vps中输入：`crontab -e -uwww`
 
-然后贴上 `* * * * * php /www/wwwroot/ssrpanel/artisan schedule:run >> /dev/null 2>&1`
+然后贴上 
+
+`* * * * * php /www/wwwroot/ssrpanel/artisan schedule:run >> /dev/null 2>&1`
 
 (假设你ssrpanel位于/www/wwwroot下)
 
@@ -219,9 +221,10 @@ PS：发邮件失败处理：出现 Connection could not be established with hos
 
 `mkdir /home/www && chown -R www:www /home/www/`
 
-七、tips：数据库无法启动
+# 七、tips：数据库无法启动
 
 在宝塔面板里无论怎么点数据库重启都无法启动数据库（mysql），无论加大swap还是扩大vps内存都无效
 
 问题出在权限上，执行该命令即可：
+
 `chown -R mysql:mysql /www/server/data/ && chown -R root:mysql /www/server/mysql/ && chown -R www:www /www/wwwroot/*.*`
