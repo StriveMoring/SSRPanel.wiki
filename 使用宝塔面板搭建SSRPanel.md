@@ -216,6 +216,7 @@ PS：发邮件失败处理：出现 Connection could not be established with hos
 然后贴上 
 
 `* * * * * php /www/wwwroot/ssrpanel/artisan schedule:run >> /dev/null 2>&1`
+
 (假设你ssrpanel位于/www/wwwroot下)
 
 重点来了，宝塔默认创建的 www 用户是没有运行目录的，所以必须给 www 用户创建一个目录，否则没法用其身份去运行crontab，执行该命令即可：
