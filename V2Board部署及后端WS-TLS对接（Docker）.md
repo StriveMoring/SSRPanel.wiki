@@ -108,14 +108,66 @@ aaPanel 面板 > App Store > Deployment
 填写后点击Add添加即可运行。当然你也可以使用supervisor进行守护。
 > * aaPanel在安装PM2的时候可能会造成问题无法安装，你可以手动进行PM2安装。如何安装可以参考Google
 
+# Tips1:手动安装pm2
+## 1.SSH终端安装 Node.js（依次执行）
+```
+curl -sL https://rpm.nodesource.com/setup_10.x | bash -
+yum -y install nodejs
+npm install -g n
+n latest
+n
+node -v
+```
+## 2.安装pm2
+```
+npm install -g pm2
+```
+## 3.进入网站根目录
+```
+cd /www/wwwroot/v2board/ ##你自己的目录
+```
+4.添加启动文件为pm2.yaml，APP名称为v2board的守护队列服务
+```
+pm2 start pm2.yaml --name v2board
+```
+
+# Tips2:邮件系统的配置
+
+本文使用BT/AA面板来操作
+> 1.前往BT/AA面板的v2board的网站根目录
+
+> 2.找到.env的文件，进入编辑
+
+> 3.修改关于邮箱的部分 [gmail为例]
+```
+MAIL_DRIVER=smtp
+MAIL_HOST=smtp.gmail.com    ##你的邮箱的smtp服务器
+MAIL_PORT=465               ##端口
+MAIL_USERNAME=xxx@gmail.com ##你的邮箱用户名
+MAIL_PASSWORD=key16.cn      ##密码
+MAIL_ENCRYPTION=ssl         ##加密方式
+MAIL_FROM_ADDRESS=          ##邮箱地址
+MAIL_FROM_NAME=             ##邮箱名字
+MAILGUN_DOMAIN=             ##空着
+MAILGUN_SECRET=             ##空着
+```
+
 ## 常见问题:
 ```
 Q：500错误
 A：检查站点根目录权限，递归755，保证目录有可写文件的权限，
 也有可能是Redis扩展没有安装或者Redis没有按照造成的。
 你可以通过查看stroage/logs下的日志来排查错误或者开启debug模式。
+
+Q:邮件无法发出
+A:请检查pm2服务是否启动成功，
+如果确定启动成功还是无法发送请尝试更改配置文件邮件部分
+将 MAIL_FROM_NAME 的值配置的与 MAIL_FROM_ADDRESS 相同，
+另外配置完邮箱需要执行
+php artisan config:cache
+重新缓存一下配置信息
 ```
-# 后端的搭建
+# 后端的搭建(WS-TLS模式)
 ## 1.获取root权限
 ```
 sudo -i
