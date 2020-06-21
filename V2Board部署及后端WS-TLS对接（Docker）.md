@@ -1,31 +1,148 @@
-## 后端的搭建
-1.获取root权限
+# 前端的搭建
+## 1.安装aaPanel(宝塔国际版)
+你需要在 aaPanel 选择你的系统获得安装方式。这里以 debian 作为系统环境进行安装。
+```
+wget -O install.sh http://www.aapanel.com/script/install-ubuntu_6.0_en.sh && bash install.sh
+```
+安装完成后我们登陆 aaPanel 进行环境的安装。
+
+选择使用LNMP的环境安装方式勾选如下信息
+
+> * ☑️ Nginx 1.17
+> * ☑️ MySQL 5.6
+> * ☑️ PHP 7.3
+
+选择 Fast 快速编译后进行安装。
+
+## 2.安装Redis
+```
+aaPanel 面板 > App Store > 找到PHP 7.3点击Setting > Install extentions > redis 进行安装。
+```
+## 3.解除被禁止的函数
+```
+aaPanel 面板 > App Store > 找到PHP 7.3点击Setting > Disabled functions 
+将 putenv proc_open pcntl_alarm pcntl_signal 四个函数从列表中删除。
+```
+## 4.添加站点
+```
+aaPanel 面板 > Website > Add site。
+```
+> * 在 Domain 填入你指向服务器的域名
+> * 在 Database 选择MySQL
+> * 在 PHP Verison 选择PHP-73
+
+## 5.安装V2Board
+
+通过SSH登录到服务器后访问站点路径如：/www/wwwroot/你的站点域名。
+
+以下命令都需要在站点目录进行执行。
+```
+# 删除目录下文件
+chattr -i .user.ini
+rm -rf .htaccess 404.html index.html .user.ini
+```
+执行命令从 Github 克隆到当前目录。
+```
+git clone https://github.com/v2board/v2board.git ./
+```
+执行命令下载 composer.phar 到当前目录。
+```
+wget https://getcomposer.org/download/1.9.0/composer.phar
+```
+执行命令进行包安装。
+```
+php composer.phar install
+```
+安装过程中报错或者无法继续安装的请分配 swap，宝塔可以使用linux工具分配2048MB即可。
+执行命令安装V2board
+```
+php artisan v2board:install
+```
+根据提示完成安装
+
+## 6.配置站点目录及伪静态
+```
+添加完成后编辑添加的站点 > Site directory > Running directory 选择 /public 保存。
+```
+```
+添加完成后编辑添加的站点 > URL rewrite 填入伪静态信息。
+```
+```
+location /downloads {
+}
+
+location / {  
+    try_files $uri $uri/ /index.php$is_args$query_string;  
+}
+
+location ~ .*\.(js|css)?$
+{
+    expires      1h;
+    error_log off;
+    access_log /dev/null; 
+}
+```
+## 7.配置定时任务
+```
+aaPanel 面板 > Cron。
+```
+
+> * 在 Type of Task 选择 Shell Script
+> * 在 Name of Task 填写 v2board
+> * 在 Period 选择 N Minutes 1 Minute
+> * 在 Script content 填写 php /www/wwwroot/路径/artisan schedule:run
+
+根据上述信息添加每1分钟执行一次的定时任务。
+
+## 8.启动队列服务
+
+V2board的邮件系统强依赖队列服务，你想要使用邮件验证及群发邮件必须启动队列服务。下面以aaPanel中nodejs的PM2服务来守护队列服务作为演示。
+```
+aaPanel 面板 > App Store > Deployment
+```
+找到PM2 Manager 4.2.2进行安装，安装完成后按照如下填写
+> * 在 Project root directory 选择站点目录
+> * 在 Startup file name 填写 pm2.yaml
+> * 在 project name 填写 v2board
+
+填写后点击Add添加即可运行。当然你也可以使用supervisor进行守护。
+> * aaPanel在安装PM2的时候可能会造成问题无法安装，你可以手动进行PM2安装。如何安装可以参考Google
+
+## 常见问题:
+```
+Q：500错误
+A：检查站点根目录权限，递归755，保证目录有可写文件的权限，
+也有可能是Redis扩展没有安装或者Redis没有按照造成的。
+你可以通过查看stroage/logs下的日志来排查错误或者开启debug模式。
+```
+# 后端的搭建
+## 1.获取root权限
 ```
 sudo -i
 ```
-2.安装wget组件
+## 2.安装wget组件
 ```
 yum -y install wget
 ```
-3.安装内核加速，推荐使用bbr plus。先安装内核，选择2，重启后，开启加速，选择7。
+## 3.安装内核加速，推荐使用bbr plus。先安装内核，选择2，重启后，开启加速，选择7。
 ```
 wget -N --no-check-certificate "https://raw.githubusercontent.com/chiakge/Linux-NetSpeed/master/tcp.sh"
 chmod +x tcp.sh
 ./tcp.sh
 ```
-4.同步时间为北京时间。一般不需要，保险起见，还是同步一下
+## 4.同步时间为北京时间。一般不需要，保险起见，还是同步一下
 ```
 yum -y install ntpdate
 timedatectl set-timezone Asia/Shanghai
 ntpdate ntp1.aliyun.com
 ```
-5.关闭防火墙。必须要做，否则一定不会成功
+## 5.关闭防火墙。必须要做，否则一定不会成功
 ```
 systemctl start supervisord
 systemctl disable firewalld
 systemctl stop firewalld
 ```
-6.安装并启动 Docker/docker-compose
+## 6.安装并启动 Docker/docker-compose
 ```
 curl -fsSL https://get.docker.com | bash
 curl -L "https://github.com/docker/compose/releases/download/1.25.3/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
@@ -38,12 +155,12 @@ service docker start
 systemctl enable docker.service
 systemctl status docker.service
 ```
-7.从GitHub获取后端源码。
+## 7.从GitHub获取后端源码。
 ```
 yum install -y git
 git clone https://github.com/ColetteContreras/v2ray-poseidon.git
 ```
-8.修改配置文件。config.json 只需要修改三项。docker-compose.yml 需要修改四项。
+## 8.修改配置文件。config.json 只需要修改三项。docker-compose.yml 需要修改四项。
 ```
 yum install nano
 cd /root/v2ray-poseidon/docker/v2board/ws-tls
@@ -58,15 +175,15 @@ nano docker-compose.yml
 > * CloudFlare DNS下面填入你的CF帐号和Global API Key
 > * #command: tls cloudflare youdomin.com 去掉前面的#号 后面改成自己的域名
 
-9.启动Docker。
+## 9.启动Docker。
 ```
 dc up -d
 ```
-10.到此为止你已经全部设置好了。接下来我们来查看一下日志。
+## 10.到此为止你已经全部设置好了。接下来我们来查看一下日志。
 ```
 dc logs
 ```
-11.如果填错信息，修改正确信息后需要重启docker。
+## 11.如果填错信息，修改正确信息后需要重启docker。
 ```
 dc restart
 ```
