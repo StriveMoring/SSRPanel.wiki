@@ -58,10 +58,8 @@ nano docker-compose.yml
 > * CloudFlare DNS下面填入你的CF帐号和Global API Key
 > * #command: tls cloudflare youdomin.com 去掉前面的#号 后面改成自己的域名
 
-9.赋予Docker权限，并且启动Docker。
+9.启动Docker。
 ```
-chmod +x  /bin/dc
-cd /root/v2ray-poseidon/docker/v2board/ws-tls
 dc up -d
 ```
 10.到此为止你已经全部设置好了。接下来我们来查看一下日志。
