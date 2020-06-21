@@ -57,6 +57,7 @@ nano docker-compose.yml
 > * '服务端'修改为443
 > * CloudFlare DNS下面填入你的CF帐号和Global API Key
 > * #command: tls cloudflare youdomin.com 去掉前面的#号 后面改成自己的域名
+
 9.赋予Docker权限，并且启动Docker。
 ```
 chmod +x  /bin/dc
