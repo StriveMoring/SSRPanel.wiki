@@ -183,7 +183,7 @@ chmod +x tcp.sh
 ./tcp.sh
 ```
 ## 4.同步时间。一般不需要，保险起见，还是同步一下
-### centos:
+### CentOS/RHEL
 ```
 sudo yum install -y ntp
 sudo systemctl enable ntpd
