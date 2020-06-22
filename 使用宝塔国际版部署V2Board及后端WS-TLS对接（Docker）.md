@@ -182,15 +182,21 @@ wget -N --no-check-certificate "https://raw.githubusercontent.com/chiakge/Linux-
 chmod +x tcp.sh
 ./tcp.sh
 ```
-## 4.同步时间为北京时间。一般不需要，保险起见，还是同步一下
+## 4.同步时间。一般不需要，保险起见，还是同步一下
+### centos:
 ```
-yum -y install ntpdate
-timedatectl set-timezone Asia/Shanghai
-ntpdate ntp1.aliyun.com
+sudo yum install -y ntp
+sudo systemctl enable ntpd
+sudo ntpdate -q 0.rhel.pool.ntp.org
+sudo systemctl restart ntpd
+```
+### Debian/Ubuntu:
+```
+sudo apt-get install -y ntp
+sudo service ntp restart
 ```
 ## 5.关闭防火墙。必须要做，否则一定不会成功
 ```
-systemctl start supervisord
 systemctl disable firewalld
 systemctl stop firewalld
 ```
