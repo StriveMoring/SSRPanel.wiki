@@ -220,8 +220,14 @@ systemctl enable docker.service
 systemctl status docker.service
 ```
 ## 7.从GitHub获取后端源码。
+### CentOS/RHEL
 ```
 yum install -y git
+git clone https://github.com/ColetteContreras/v2ray-poseidon.git
+```
+### Debian/Ubuntu:
+```
+apt-get install git
 git clone https://github.com/ColetteContreras/v2ray-poseidon.git
 ```
 ## 8.修改配置文件。config.json 只需要修改三项。docker-compose.yml 需要修改四项。
