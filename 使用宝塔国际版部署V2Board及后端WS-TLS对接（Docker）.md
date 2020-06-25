@@ -173,8 +173,14 @@ php artisan config:cache
 sudo -i
 ```
 ## 2.安装wget组件
+### CentOS/RHEL
 ```
 yum -y install wget
+```
+### Debian/Ubuntu:
+```
+apt update
+apt-get install wget
 ```
 ## 3.安装内核加速，推荐使用bbr plus。先安装内核，选择2，重启后，开启加速，选择7。
 ```
@@ -219,8 +225,16 @@ yum install -y git
 git clone https://github.com/ColetteContreras/v2ray-poseidon.git
 ```
 ## 8.修改配置文件。config.json 只需要修改三项。docker-compose.yml 需要修改四项。
+### CentOS/RHEL
 ```
 yum install nano
+cd /root/v2ray-poseidon/docker/v2board/ws-tls
+nano config.json
+nano docker-compose.yml
+```
+### Debian/Ubuntu:
+```
+apt-get install nano
 cd /root/v2ray-poseidon/docker/v2board/ws-tls
 nano config.json
 nano docker-compose.yml
