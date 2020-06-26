@@ -191,15 +191,15 @@ chmod +x tcp.sh
 ## 4.同步时间。一般不需要，保险起见，还是同步一下
 ### CentOS/RHEL
 ```
-sudo yum install -y ntp
-sudo systemctl enable ntpd
-sudo ntpdate -q 0.rhel.pool.ntp.org
-sudo systemctl restart ntpd
+yum install -y ntp
+systemctl enable ntpd
+ntpdate -q 0.rhel.pool.ntp.org
+systemctl restart ntpd
 ```
 ### Debian/Ubuntu:
 ```
-sudo apt-get install -y ntp
-sudo service ntp restart
+apt-get install -y ntp
+service ntp restart
 ```
 ## 5.关闭防火墙。必须要做，否则一定不会成功(Debian/Ubuntu不需要操作)
 ```
