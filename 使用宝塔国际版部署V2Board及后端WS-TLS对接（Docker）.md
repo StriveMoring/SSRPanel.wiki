@@ -234,7 +234,7 @@ systemctl status docker.service
 yum install -y git
 git clone https://github.com/ColetteContreras/v2ray-poseidon.git
 ```
-
+### Debian/Ubuntu:
 ```
 apt-get install -y git
 git clone https://github.com/ColetteContreras/v2ray-poseidon.git
