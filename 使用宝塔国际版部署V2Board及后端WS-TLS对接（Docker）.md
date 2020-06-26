@@ -201,7 +201,7 @@ sudo systemctl restart ntpd
 sudo apt-get install -y ntp
 sudo service ntp restart
 ```
-## 5.关闭防火墙。必须要做，否则一定不会成功
+## 5.关闭防火墙。必须要做，否则一定不会成功(Debian/Ubuntu不需要操作)
 ```
 systemctl disable firewalld
 systemctl stop firewalld
