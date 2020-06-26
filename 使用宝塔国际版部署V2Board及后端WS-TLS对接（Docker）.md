@@ -207,6 +207,15 @@ systemctl disable firewalld
 systemctl stop firewalld
 ```
 ## 6.安装并启动 Docker/docker-compose
+### CentOS/RHEL
+```
+yum update -y && yum install curl -y
+```
+### Debian/Ubuntu:
+```
+apt-get update -y && apt-get install curl -y
+```
+
 ```
 curl -fsSL https://get.docker.com | bash
 curl -L "https://github.com/docker/compose/releases/download/1.25.3/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
@@ -225,7 +234,7 @@ systemctl status docker.service
 yum install -y git
 git clone https://github.com/ColetteContreras/v2ray-poseidon.git
 ```
-### Debian/Ubuntu:
+
 ```
 apt-get install -y git
 git clone https://github.com/ColetteContreras/v2ray-poseidon.git
