@@ -168,6 +168,14 @@ php artisan config:cache
 重新缓存一下配置信息
 ```
 # 后端的搭建(WS-TLS模式-Docker版)
+
+通过SSH工具访问服务器
+CentOS 禁用 SELinux
+```
+sed -i 's/enforcing/disabled/g' /etc/selinux/config /etc/selinux/config
+# 修改完之后需要重启系统
+reboot
+```
 ## 1.获取root权限
 ```
 sudo -i
@@ -182,19 +190,16 @@ yum -y install wget
 apt update
 apt-get install -y wget
 ```
-## 3.安装内核加速，推荐使用bbr plus。先安装内核，选择2，重启后，开启加速，选择7。
+## 3.安装内核加速，推荐使用bbr plus。先安装内核，选择2，重启后，开启加速，选择19。
 ```
-wget -N --no-check-certificate "https://raw.githubusercontent.com/chiakge/Linux-NetSpeed/master/tcp.sh"
-chmod +x tcp.sh
-./tcp.sh
+wget -N --no-check-certificate "https://github.000060000.xyz/tcp.sh" && chmod +x tcp.sh && ./tcp.sh
 ```
 ## 4.同步时间。一般不需要，保险起见，还是同步一下
 ### CentOS/RHEL
 ```
-yum install -y ntp
-systemctl enable ntpd
-ntpdate -q 0.rhel.pool.ntp.org
-systemctl restart ntpd
+yum -y install ntpdate
+timedatectl set-timezone Asia/Shanghai
+ntpdate ntp1.aliyun.com
 ```
 ### Debian/Ubuntu:
 ```
@@ -220,7 +225,7 @@ apt-get update -y && apt-get install curl -y
 curl -fsSL https://get.docker.com | bash
 curl -L "https://github.com/docker/compose/releases/download/1.25.3/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 chmod a+x /usr/local/bin/docker-compose
-rm -f `which dc` 
+rm -f `which dc`
 ln -s /usr/local/bin/docker-compose /usr/bin/dc
 
 systemctl start docker
@@ -231,13 +236,13 @@ systemctl status docker.service
 ## 7.从GitHub获取后端源码。
 ### CentOS/RHEL
 ```
-yum install -y git
-git clone https://github.com/StriveMoring/v2ray-poseidon.git
+yum install -y git 2> /dev/null
+git clone https://github.com/ColetteContreras/v2ray-poseidon.git
 ```
 ### Debian/Ubuntu:
 ```
 apt-get install -y git
-git clone https://github.com/StriveMoring/v2ray-poseidon.git
+git clone https://github.com/ColetteContreras/v2ray-poseidon.git
 ```
 ## 8.修改配置文件。config.json 只需要修改三项。docker-compose.yml 需要修改四项。
 ### CentOS/RHEL
